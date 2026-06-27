@@ -1,0 +1,47 @@
+{
+  "name": "@clement_lores/quick-fetch",
+  "version": "1.0.0",
+  "description": "A modern, fetch-based HTTP client: zero-dependency, typed, minimal, and secure by default.",
+  "homepage": "https://github.com/loresclement/quick-fetch#readme",
+  "bugs": {
+    "url": "https://github.com/loresclement/quick-fetch/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/loresclement/quick-fetch.git"
+  },
+  "license": "MIT",
+  "author": "Clément LORES",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ], 
+  "keywords": [
+    "fetch",
+    "http-client",
+    "typescript",
+    "zero-dependency",
+    "axios-alternative"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/*.test.js",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.1",
+    "tsup": "^8.5.1",
+    "typescript": "^6.0.3"
+  }
+}
